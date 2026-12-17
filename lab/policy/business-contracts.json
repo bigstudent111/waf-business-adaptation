@@ -1,0 +1,39 @@
+{
+  "version": "review-contract-v1",
+  "status": "declared-business-requirement; runtime-verification-pending",
+  "scope": "Local coursework lab only; does not authorize production changes.",
+  "authority": "localhost",
+  "contracts": [
+    {
+      "id": "juice-product-1-review",
+      "method": "PUT",
+      "raw_path": "/rest/products/1/reviews",
+      "uri_variable": "REQUEST_URI_RAW",
+      "content_type": "application/json",
+      "charset": ["absent", "utf-8"],
+      "fields": {
+        "message": "Ordinary human-authored product feedback; verify exact persistence.",
+        "author": "Email of the fresh local test account."
+      },
+      "authentication": "Bearer token for the local test account",
+      "normal_cases": ["N016", "N017", "N018", "N019", "N020"],
+      "business_assertions": [
+        "HTTP 201 with JSON status success",
+        "G0 readback contains the exact unique message and author"
+      ],
+      "permitted_reference_change": {
+        "type": "transaction-scoped-method-policy",
+        "target_rule": "911100",
+        "baseline_allowed_methods": ["GET", "HEAD", "POST", "OPTIONS"],
+        "added_method": "PUT",
+        "content_rule_exclusions": []
+      },
+      "prohibited_expansion": [
+        "Other product IDs without a new business review",
+        "Query strings, path suffixes, trailing slash, encoded path aliases",
+        "Other HTTP methods or content types",
+        "SQLi/XSS rule removal, score or threshold changes"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.env
+!images.lock.env
+datasets/
+results/
+*.csv
+*.log
+*.zip
+*.gz
+*.pcap*
+*.pem
+*.key

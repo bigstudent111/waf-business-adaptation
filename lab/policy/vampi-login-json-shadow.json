@@ -1,0 +1,7 @@
+{
+  "scope": "Offline only. Previously inspected VAmPI capture. No learning, deployment or threshold search.",
+  "selection": "All published VAmPI POST /users/v1/login records, both labels. Use source row index for paired accountability. Labels and campaigns are used only after decisions.",
+  "change": "Only reconsider a block by baseline term 5. For an unambiguous application/json object with exactly the two documented string fields, measure the maximum input length and punctuation per decoded value instead of across the serialized JSON body. Keep the path and query values, original parameter-count bucket, all numerical thresholds and all frozen rule decisions. Anything outside this scope keeps B. This is an experiment, not authentication.",
+  "gate": "Require a nonempty set of both labels, fewer FP, zero newly missed attack-labelled requests, and zero absolute FP on this endpoint. A pass would still require a new independent time-separated mixed capture and gateway verification. No production publication.",
+  "archive_sha256": "9126e43da413bee16cb543a8d0b9187819d312303f83c83e57d8bda3b1ecfd86"
+}

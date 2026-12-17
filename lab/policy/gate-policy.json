@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "scope": "localhost-coursework-only",
+  "max_candidates": 1,
+  "approved_field_exclusions": [],
+  "required_cases": 40,
+  "allow_unknown_outcomes": false,
+  "normal_p95_relative_budget": 0.2,
+  "normal_p95_absolute_budget_ms": 5,
+  "latency_min_pairs": 30,
+  "require_all_normal_business": true,
+  "require_targeted_requests": 32,
+  "require_ftw_cases_per_group": 6
+}

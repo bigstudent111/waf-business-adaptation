@@ -1,0 +1,86 @@
+name: waf-course-stage1
+
+x-waf: &waf
+  image: ${CRS_IMAGE:?CRS_IMAGE is required}
+  restart: "no"
+  depends_on:
+    juice-shop:
+      condition: service_healthy
+  networks:
+    - lab
+  logging:
+    driver: json-file
+    options:
+      max-size: "20m"
+      max-file: "3"
+
+x-waf-env: &waf-env
+  BACKEND: http://juice-shop:3000
+  PORT: "8080"
+  MODSEC_AUDIT_ENGINE: "On"
+  MODSEC_AUDIT_LOG: /dev/stdout
+  MODSEC_AUDIT_LOG_FORMAT: JSON
+  MODSEC_AUDIT_LOG_TYPE: Serial
+  MODSEC_AUDIT_LOG_PARTS: ABFHZ
+  MODSEC_RESP_BODY_ACCESS: "Off"
+  ANOMALY_INBOUND: "5"
+  ANOMALY_OUTBOUND: "4"
+  ACCESSLOG: /dev/stdout
+  ERRORLOG: /dev/stderr
+  LOGLEVEL: warn
+
+services:
+  juice-shop:
+    image: ${JUICE_IMAGE:?JUICE_IMAGE is required}
+    restart: "no"
+    networks:
+      - lab
+    healthcheck:
+      test:
+        - CMD
+        - /nodejs/bin/node
+        - -e
+        - "const h=require('http');const r=h.get('http://127.0.0.1:3000/',s=>{s.resume();process.exit(s.statusCode===200?0:1)});r.on('error',()=>process.exit(1));r.setTimeout(5000,()=>{r.destroy();process.exit(1)});"
+      interval: 10s
+      timeout: 7s
+      retries: 18
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "2"
+
+  waf-off:
+    <<: *waf
+    ports:
+      - "127.0.0.1:${PORT_OFF:-18080}:8080"
+    environment:
+      <<: *waf-env
+      MODSEC_RULE_ENGINE: "Off"
+      BLOCKING_PARANOIA: "1"
+      DETECTION_PARANOIA: "1"
+
+  waf-pl1:
+    <<: *waf
+    ports:
+      - "127.0.0.1:${PORT_PL1:-18081}:8080"
+    environment:
+      <<: *waf-env
+      MODSEC_RULE_ENGINE: "On"
+      BLOCKING_PARANOIA: "1"
+      DETECTION_PARANOIA: "1"
+
+  waf-pl2:
+    <<: *waf
+    ports:
+      - "127.0.0.1:${PORT_PL2:-18082}:8080"
+    environment:
+      <<: *waf-env
+      MODSEC_RULE_ENGINE: "On"
+      BLOCKING_PARANOIA: "2"
+      DETECTION_PARANOIA: "2"
+
+networks:
+  lab:
+    driver: bridge

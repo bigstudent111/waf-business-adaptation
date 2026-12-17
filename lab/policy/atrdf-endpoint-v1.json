@@ -1,0 +1,13 @@
+{
+  "development": "Only pack 2 on 2022-11-11 UTC. No tuning after fitting.",
+  "evaluation": "Use pack 1 on 2022-11-21 as previously inspected retrospective evaluation. Inspect dates only for unused packs 3 and 4. Require whole capture strictly later than development. If any unused capture starts after pack 1 ends, use pack 1 as gate and the earliest such unused capture as final. Otherwise use the earliest eligible unused capture as gate and the next non-overlapping unused capture as final. If no such final exists, show only retrospective or gate evidence. Never promote based on a rejected gate.",
+  "clock": "Range of publisher request Date headers; UTC. Preserve time order, do not infer collection independence from file name.",
+  "unit": "Same canonical input hash as atrdf_transfer. Collapse repeats for support. Conflicting identities cannot support a rule; their normal observations still veto blocking. Sessions are not certified independent.",
+  "endpoint": "Exact method and path including trailing slash; replace only all-decimal path segments by {id}. Query keys, labels and request identities are not used to name endpoints.",
+  "candidate": "Add endpoint-specific blocks on existing four structural features. Require error on frozen B, min_attack unique inputs in cell, no normal observations in cell, min_normal distinct unambiguous normal inputs on endpoint. No field feature changes.",
+  "min_attack": 5,
+  "min_normal": 30,
+  "absolute_fp_max_per_endpoint": 0,
+  "evaluation_gate": "Each candidate endpoint requires at least min_normal distinct unambiguous normal inputs in evaluation and zero candidate-policy false positives. Report B/C normal denominators, absolute FP counts and rates for every endpoint. Entire policy requires zero FP across all endpoints, no FN increase, strict FN reduction on both all requests and first unseen unambiguous inputs, and >=30 normal/10 attack on each of these two cohorts.",
+  "uncertainty": "No extrapolation of zero empirical FP into a population guarantee. No generation, mutating or replaying attack traffic."
+}

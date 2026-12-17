@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "scope": "Offline only. Frozen 14-rule B; one additive candidate, no relaxation, no gateway publication. All evaluation packs were previously inspected, not prospective.",
+  "development": "Use pack 2 only, existing cut at 2022-11-11T02:35:28+00:00. Propose on earlier data, confirm on later data. Inherit >=5 distinct unambiguous attack identities per cell and >=30 distinct normal identities per endpoint in each segment; confirmation support must be new. Any matching normal vetoes a cell.",
+  "change": "Append three position-specific syntax masks for decoded path, decoded query names/values, and body (decoded form names/values or otherwise the body). Bits: ASCII control, parent-directory component, paired angle delimiters, both a quote and a grouping delimiter. No exact strings from data, variable names, user agents, tokens, campaign, response, timing or labels as features. No search.",
+  "transfer": "In fixed order: pack 1, dated pack 3, dated pack 4. Pair B and C on each input; exclude all earlier identities, within-pack repeats and contradictory identities in first-unseen. Inherit zero absolute FP, >=30 normal and >=10 attack and strict FN reduction on both all and first-unseen, and >=30 unique unambiguous normals with zero FP on each changed endpoint. Require every later pack to pass for retrospective transfer, never production approval.",
+  "diagnosis": "Offline oracle diagnostic only: among baseline misses, count those in endpoint+feature cells also containing normal observations within the same batch. No deterministic additive cell rule can recover those misses without blocking at least one observed normal. Never use these later labels to fit or select rules."
+}

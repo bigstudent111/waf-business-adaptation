@@ -1,0 +1,20 @@
+{
+  "version": "template-gate-v1",
+  "scope": "Tienda2012; original two POST form routes; no query; offline only",
+  "unit": "distinct canonical request; conflicting publisher labels excluded",
+  "split": "sha256(version + ':' + template_digest) modulo 100; feedback [0,60), gate [60,80), holdout [80,100)",
+  "template": "route and sorted set of case-folded field names, ignoring values, order and multiplicity",
+  "quarantine": "all historical request fingerprints plus all templates in the previously unblinded 29",
+  "positive": "attack",
+  "negative": "normal",
+  "descriptive_only": "anomalous",
+  "features": "route-scoped field-name-independent indicators: repeated fields, >16 distinct fields, longest decoded field value >256 or >1024 characters",
+  "feedback_min_attacks": 3,
+  "feedback_min_templates": 2,
+  "gate_min_normal_per_affected_route": 300,
+  "gate_min_newly_detected_attack_templates_per_candidate": 2,
+  "max_extra_false_blocks": 0,
+  "require_independent_business_confirmation": true,
+  "baseline": "C added field predicates only; not a PL2 emulator",
+  "deployment": "no publishing; separate qualified gateway comparison required"
+}

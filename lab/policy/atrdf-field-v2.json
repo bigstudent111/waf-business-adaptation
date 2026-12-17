@@ -1,0 +1,9 @@
+{
+  "training_pack": 2,
+  "day": "2022-11-11",
+  "discovery_end_exclusive_utc": "2022-11-11T02:35:28+00:00",
+  "features": "Append one fixed signature for query and one for body. URL-encoded field signatures contain only the set of coarse value types and duplicate-name flag. For JSON use only the root and direct field value types. No raw values, key names, arbitrary header content, IDs, labels, dates or response features. Endpoint grouping is inherited unchanged.",
+  "selection": "A single model specification, no parameter search. Propose only cells satisfying v1 limits during discovery. Require the same cell on >=5 previously unseen unambiguous attack identities and the endpoint on >=30 previously unseen unambiguous normal identities during confirmation. Any normal match or training identity with conflicting support is vetoed or excluded. No further modifications after confirmation.",
+  "gate": "Reuse v1 per-endpoint absolute FP cap 0, minimum coverage and paired improvement on all and first unseen inputs. 2022-11-21 is retrospective, NOT blind. Later pre-inspected dated subsets are shadow diagnostics only; cumulative novelty excludes all earlier dated cohorts.",
+  "deployment": "None. Prospective validation requires a new untouched labeled batch from the same business; do not modify the policy after examining these results."
+}

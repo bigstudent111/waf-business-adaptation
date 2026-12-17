@@ -1,0 +1,18 @@
+{
+  "source_blob_sha1": "e69fc72c6c768d9380b27776ef25ef4f60503ced",
+  "scope": "Source-labeled HTTP benchmark; offline structural blocking rules, no gateway replay.",
+  "partition": "Sort distinct UTC dates without consulting labels. Assign date i to min(3,4*i//N). No date may be split.",
+  "roles": ["baseline", "feedback", "gate", "test"],
+  "request_unit": "method, decoded path, sorted query pairs, media type, normalized form pairs or original body; discard repeat identities in later phases; remove conflicting identities within phase",
+  "session": "exclude cookie headers recurring from earlier phases when present; no session identity inferred for cookie-less records",
+  "features": "method, total parameter count bucket, maximum decoded input length bucket, maximum nonalphanumeric ASCII punctuation count bucket; no IP, identifier, raw strings, date, label, response or source name",
+  "fit": "Learn exact structural combinations. Default allow. From the current batch add or override only unanimous combinations supported by >=5 distinct identities across >=2 paths on >=2 UTC days and containing a baseline error.",
+  "min_support": 5,
+  "min_paths": 2,
+  "min_days": 2,
+  "min_normal_gate_and_test": 30,
+  "min_attack_gate_and_test": 10,
+  "max_extra_fp": 0,
+  "max_extra_fn": 0,
+  "success": "Both gate and test must meet class minima, have at least two paths, FP and FN at most baseline and at least one strictly lower. Preserve rejected versions. No tuning on gate or test."
+}
